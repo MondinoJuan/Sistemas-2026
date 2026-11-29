@@ -1,0 +1,44 @@
+- Por qué, en el dashboard del req 1 en la parte de evolución en el tiempo por tipo de cliente, está ordenado por mes y luego por año? De esa forma pone seguidos los 3 datos de Junio para cada año y después pasa a los de Julio, por ejemplo.
+2- Hay un filtro de nulls.
+4- Estan sumados los años, por eso es que después de septiembre hay una caída en el gráfico, ya que hay un dato menos que se suma.
+5- rubro? = son los de tipo juice, pusimos rubro? cuando no coincidia con alguna de las opciones. Los filtros por edad no sabemos por qué no funcionan.
+6- Tuvimos que poner un filtro de NULLs que no sabemos dónde aparecen. 
+7- Están mal los filtros: si filtramos por masculino o femenino, aplica el filtro a los 5 mejores, no te da los 5 mejores vendedores varones. Cantidad de productos.
+8- Los que tienen edad por lo general están mal porque están calculados a partir del día en el que se ejecuta el Knime y el día de comienzo de trabajo. Debería haberse hecho con la fecha de la venta.
+9- Estan sumados los años, por eso es que después de septiembre hay una caída en el gráfico, ya que hay un dato menos que se suma.
+10- Estan sumados los años, por eso es que después de septiembre hay una caída en el gráfico, ya que hay un dato menos que se suma. Tendríamos que haberlo hecho por mes.
+11- Los dos primeros de arriba porque son los que hay menos ventas. Pero nosotros pusimos las ventas del último año, porque puede que haya habido productos de moda en la antigüedad que modificaban la escala y ahora ni se consumen; a su vez, esto también puede afectar que no se hayan tomado los posibles meses que las cervezas están de moda y 2025 todavía no tiene datos de ellos.
+12- Una vez más sumamos por año.
+
+
+KNIME
+Clientes:
+XPatch: lee XML.
+- Acada tipo de cliente se le agrega una columna que indica el tipo de cliente antes del join.
+- El código de clientes viene con espacio y en un string y lo transformamos a int.
+- Formateamos la columna de año de nacimiento. Nos daba error que había 5 o 6 filas que no podían ser transformadas por estar mal escritas, al fijarnos en los XML de ellos, vimos que había fecha con letras, fechas que no existían, etc.; como no tenían ventas decidimos borrarlos.
+Date&Time Diference: calculamos los años del cliente en base a la fecha actual.
+- Codigo postal y ciudad las pusimos en español y limpiamos el formato (espacios, etc).
+- Para saber las regiones importamos la región desde el txt y realizamos un join por el código postal del cliente y regiones, y nos quedamos solo con la ciudad.
+- Rule Engine: calculamos los rangos etarios y exportamos al csv.
+
+Productos:
+Empieza con un txt. Creamos un diccionario mapping desde el tutorial para pasar todas las unidades a litros en base a la columna presentación. Ambos archivos les hacemos joins, como viene de txt, los litros están en formato string, por eso los transformamos.
+Rule engines: usamos uno para saber si es lata (si tiene la palabra CAN en algún lado, que ponga un 1 en esa columna), igual con diet (pero lee descripción) y también se agrega una columna para saber el rubro (acá creemos que nos equivocamos porque en el filtro pusimos "Juice" y siempre aparece "juice"). En Energy Drink sacamos la E porque a veces está en minúscula y otros en mayúscula.
+
+Empleado: 
+Desde un Excel calculamos la edad en base a hoy, en vez de usar la fecha de venta. Se calcula la antigüedad a partir de hoy, no de cuando se hizo la venta.
+
+* ventas.csv es del tutorial, no lo usamos.
+
+Ventas y tiempo:
+Desde el SQL se toman las tablas billing y billing details, una con los productos y la otra con los datos de la factura de la compra (región, vendedor, etc); todo esto para las ventas de 2025. Para las ventas anteriores, las del SQLServer, NO ES CSV, pero cuando lo quisimos leer, nos tiraba error de que no teníamos la extensión, la instalamos y el error seguía, por lo que la pasamos a CSV; dejamos los datos lo más parecidos a los datos de las ventas más actuales y le agregamos la columna que indica que todas estas se realizaron en la sucursal 1. Se concatenan las ventas, separamos la fecha del tiempo (como lo hace el tutorial) para poder eliminarlo. 
+
+tiempo:
+Nos quedamos con la fecha de la venta y realizamos un group by (no recordamos por qué).
+Part Extractor: toma la columna formateada de la fecha y divide en año, trimestre, mes y día.
+Agregamos la columna MesAño.
+
+venta:
+Se hace un join con los productos en base al código del producto para ver cuántos litros tiene el envase, para saber cuántos litros compró con la formula. Se hace otro JOIN con el resultante de obtener una tabla desde MySQL con precios históricos, se eliminan las filas duplicadas por precios que no aplican a la fecha de la venta (se hace un filtro de los precios futuros para quedarnos con los pasados y los actuales, luego se ordena desde la fecha más reciente a la más vieja, y se selecciona el más nuevo de las columna duplicadas si es que se observan cod_venta y cod_producto). Calcula el total por línea (cantidad * precio).
+Se agrupa las líneas que corresponde a la misma venta y suma sus montos para obtener el total de la venta, para saber qué descuento se le aplica. Se hace un JOIN con la tabla de descuentos de MySQL, y se calcula si entra en el descuento (si entra la venta en el rango de fechas de vigencia y que el total de la venta sea mayor al monto mínimo del descuento). Como para la misma fecha puede aplicársele 2 descuentos, se ordena de forma descendente por venta en base al descuento que se le aplica y nos quedamos con el de más arriba, el mayor. Como ahora tenemos todo en Total, se hace un join por venta con los datos que teníamos antes de hacer el group by de la suma total, para seguir trabajando por línea y aplicar el porcentaje de descuento a cada línea. Si a una venta no se le aplican descuentos, para que no haya NULLs y rompa la fórmula, los reemplazamos por un 0 y mantenga el precio.
