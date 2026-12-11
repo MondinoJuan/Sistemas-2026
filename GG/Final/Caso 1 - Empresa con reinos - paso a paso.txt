@@ -1,0 +1,91 @@
+CASO 1 - EMPRESA CON REINOS: PASO A PASO PARA SISTEMATIZAR
+Gestión Gerencial - Preparación del final
+
+Enunciado (final anterior): Soy gerente de sistemas y tengo que ayudar a una empresa que no tiene integración entre sus áreas táctico-operativas.
+
+Lectura del profesor: una empresa con reinos hace deducir que es una pyme sin mucha estructura. A partir de ahí se arma el paso a paso.
+
+
+=====================================================================
+LA CONCLUSIÓN CLAVE: NO SE ARRANCA POR EL SISTEMA
+=====================================================================
+
+Si hay reinos y silos, la madurez es medio-baja. La ficha de Implementación-Apropiación dice que en una pyme primero hay que sistematizar los procesos fundamentales: meter un sistema sin eso suma confusión a la que ya hay ("meter más despelote", Cornejo). Lo mismo se dijo en la consulta: si la organización es un desastre, primero se sistematizan los procesos y después, si hace falta, se implementa un sistema.
+
+Detalle del enunciado: según el resumen, una pyme no tiene gerencia de sistemas, y ahí se actúa como consultor externo. Si el enunciado dice "soy gerente de sistemas" y el caso es una pyme, conviene aclararlo en una línea. Por ejemplo: "es una empresa de madurez baja, sin estructura formal, aunque tenga un responsable de sistemas".
+
+
+=====================================================================
+EL PASO A PASO (LA LÓGICA DE LA FICHA)
+=====================================================================
+
+Secuencia: estrategia -> procesos -> información de calidad -> estructura y cultura -> estrategia de sistemas de información -> recién al final, si hace falta, la tecnología.
+
+0. DIAGNÓSTICO Y UBICACIÓN
+   Los reinos son líderes que persiguen fines propios y rompen la integración. De ahí se deduce que es una pyme de madurez baja, sin estrategia explícita. Se dice desde qué rol se actúa.
+
+1. POSICIONAMIENTO ESTRATÉGICO
+   Ubicar a la empresa en su sector con las fuerzas competitivas y elegir la estrategia genérica. En una pyme, lo esperable es enfoque + diferenciación (el liderazgo en costos necesita escala). De ahí sale el valor que le genera al cliente.
+
+2. ESTRATEGIA CORPORATIVA Y PROCESO DE NEGOCIO FUNDAMENTAL
+   De la estrategia sale el proceso que la sostiene. De ese proceso salen los procesos alineados y subordinados: cada uno es responsabilidad de un área, pero se desarrolla en forma compartida con las otras. Acá se ataca el silo.
+
+3. INFORMACIÓN DE CALIDAD
+   Qué necesita saber cada nivel y cada área para coordinarse. Dos vertientes: la estructural (los KPI del sector) y la coyuntural (si las áreas comparten información, si confían entre ellas). En un caso de reinos, la coyuntural es la central.
+
+4. ESTRUCTURA Y CULTURA
+   La "reestructuración". Formalizar roles y procesos (quién hace qué, con quién y cuándo) y armar una estructura de liderazgo: líderes a los que primero se les exige integrar y después su objetivo específico. Sumar comunicación horizontal entre funciones. Para bajar los impulsos a cada área, acá entra la agenda estratégica.
+
+5. MEDICIÓN
+   Indicadores que premien la integración, no el resultado de cada silo. Atar las recompensas a esos indicadores.
+
+6. ESTRATEGIA DE SISTEMAS DE INFORMACIÓN Y TECNOLOGÍA
+   Va última y subordinada a lo anterior. En una pyme puede ser algo simple; un ERP queda para cuando los procesos ya estén sistematizados.
+
+La lógica para explicar: la estrategia dice qué valor se genera, el valor define el proceso, el proceso define qué información hace falta, y la información define qué estructura y qué sistema se necesitan.
+
+
+=====================================================================
+APLICADO A UN CASO HIPOTÉTICO
+=====================================================================
+
+Pyme metalúrgica de Rosario, unos 60 empleados, que fabrica piezas a medida para maquinaria agrícola.
+
+- Síntoma de reinos: producción dice "mis 500 piezas están hechas", pero comercial prometió plazos imposibles y administración factura tarde. Cada jefe cumple con lo suyo y el cliente recibe tarde.
+
+- Posicionamiento: no puede competir por costo contra las piezas importadas. Se posiciona por enfoque: piezas a medida con plazo cumplido.
+
+- Proceso fundamental: pedido -> cotización -> producción -> entrega. Cruza las tres áreas.
+
+- Información de calidad: el plazo prometido contra el real, la carga de la planta al momento de cotizar y el estado de cada pedido. Hoy esa información está repartida en la cabeza de cada jefe.
+
+- Estructura y cultura:
+    * Comercial no cotiza un plazo sin consultar la carga de planta.
+    * Una reunión semanal de coordinación de pedidos.
+    * El líder del proceso no es necesariamente el jefe técnico: el experto queda como referente técnico y el mejor líder maneja al personal.
+
+- Métricas (de todas las áreas juntas, no de una sola):
+    * Porcentaje de pedidos entregados en fecha.
+    * Tiempo de cotización.
+    * Pedidos con retrabajo.
+
+- Sistema: recién al final. Primero un registro común de pedidos; un sistema más grande, cuando el proceso ya funcione.
+
+
+=====================================================================
+LAS REUNIONES: ¿PARA QUÉ?
+=====================================================================
+
+Según Cornejo, la gestión del cambio tiene dos componentes:
+
+- Cognitivo: que la gente entienda por qué se hacen las cosas. Es la típica reunión de "anoticiamiento", liderada por la alta gerencia.
+
+- Comportamental: se logra con liderazgo y comunicación, pero aplicados a algo concreto.
+
+En la parte comportamental se trabajan cuatro cosas: armar los grupos, definir líderes, definir cómo va a circular la comunicación y dar participación a los operarios para que no lo vivan como "una bajada tipo Espíritu Santo".
+
+La observación del profesor: no alcanza con decir "hago reuniones". Cada reunión tiene que tener un PARA QUÉ ligado al caso. Por ejemplo: "en la reunión semanal de pedidos, comercial y producción acuerdan los plazos antes de cotizar, para eliminar la causa del atraso".
+
+
+---------------------------------------------------------------------
+Fuentes: ficha de Proceso de Implementación-Apropiación, Resumen Gestión Gerencial v6, Dimensión Cultural, Dimensión Estructural, Guía para encarar una implementación, Guía de la tercera consigna (proyecto "GG Final").
